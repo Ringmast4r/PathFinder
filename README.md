@@ -1,3 +1,25 @@
+<div align="center">
+
+<img width="100%" alt="PATHFINDER" src="https://capsule-render.vercel.app/api?type=waving&color=0:000000,100:596B23&height=220&section=header&text=PATHFINDER&fontSize=60&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Cross-platform%20%7C%20Go%20%7C%20CLI%20%7C%20Security&descSize=16&descAlignY=58"/>
+
+`Cross-platform` [`Go`](https://go.dev/) `CLI` `Security` - PathFinder - Advanced path traversal and directory enumeration tool
+
+[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=20&pause=1000&color=596B23&center=true&vCenter=true&multiline=true&repeat=true&width=950&height=90&lines=PathFinder+-+Advanced+path+traversal+and+directory+enumeration+tool%3BCross-platform+%2F+Go+%2F+CLI+%2F+Security)](https://git.io/typing-svg)
+
+<br>
+
+[![Project](https://img.shields.io/badge/Project-PathFinder-596B23?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ringmast4r/PathFinder)
+[![Format](https://img.shields.io/badge/Format-Go-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ringmast4r/PathFinder/tree/main)
+
+[![Stars](https://img.shields.io/github/stars/Ringmast4r/PathFinder?style=flat-square&color=596B23)](https://github.com/Ringmast4r/PathFinder/stargazers)
+[![Forks](https://img.shields.io/github/forks/Ringmast4r/PathFinder?style=flat-square&color=596B23)](https://github.com/Ringmast4r/PathFinder/network/members)
+[![Repo Size](https://img.shields.io/github/repo-size/Ringmast4r/PathFinder?style=flat-square&color=596B23)](https://github.com/Ringmast4r/PathFinder)
+[![Last Commit](https://img.shields.io/github/last-commit/Ringmast4r/PathFinder?style=flat-square&color=596B23)](https://github.com/Ringmast4r/PathFinder/commits/main)
+
+</div>
+
+---
+
 # PathFinder v1.1.0
 
 **Military-grade web path discovery with real-time TUI dashboard and animated pathfinding visualization.**
@@ -10,7 +32,8 @@ Built by **ringmast4r** for professional penetration testing and security assess
 
 ---
 
-## Screenshots
+<a id="screenshots"></a>
+## `> screenshots`
 
 ### Adaptive Splash Screen
 ![PathFinder Splash Screen](screenshots/splash.png)
@@ -20,7 +43,8 @@ Built by **ringmast4r** for professional penetration testing and security assess
 
 ---
 
-## What Makes PathFinder Different
+<a id="what-makes-pathfinder-different"></a>
+## `> what_makes_pathfinder_different`
 
 ### Visual Intelligence
 - **Adaptive Splash Screen** - Fully responsive logo that scales to any terminal size
@@ -62,7 +86,8 @@ Built by **ringmast4r** for professional penetration testing and security assess
 
 ---
 
-## Quick Start
+<a id="quick-start"></a>
+## `> quick_start`
 
 ### Windows (Easiest)
 ```cmd
@@ -76,7 +101,8 @@ pathfinder.exe -target https://example.com
 
 ---
 
-## Keyboard Controls
+<a id="keyboard-controls"></a>
+## `> keyboard_controls`
 
 | Key | Action |
 |-----|--------|
@@ -99,7 +125,8 @@ pathfinder.exe -target https://example.com
 
 ---
 
-## Command-Line Options
+<a id="command-line-options"></a>
+## `> command_line_options`
 
 ### Core
 ```bash
@@ -140,7 +167,8 @@ pathfinder.exe -target https://example.com
 
 ---
 
-## Wordlist Recommendations
+<a id="wordlist-recommendations"></a>
+## `> wordlist_recommendations`
 
 ### Current Wordlist
 - **Included**: 23,991 curated entries - comprehensive coverage for professional assessments
@@ -181,7 +209,8 @@ PathFinder prioritizes **precision** over brute force. For maximum coverage, com
 
 ---
 
-## Real-World Examples
+<a id="real-world-examples"></a>
+## `> real_world_examples`
 
 ### Bug Bounty Recon
 ```bash
@@ -212,7 +241,8 @@ pathfinder.exe -target https://target.com \
 
 ---
 
-## Performance Comparison
+<a id="performance-comparison"></a>
+## `> performance_comparison`
 
 | Tool | Speed (req/s) | Redirect Tracking | TUI | Themes | Reports |
 |------|---------------|-------------------|-----|--------|---------|
@@ -223,7 +253,8 @@ pathfinder.exe -target https://target.com \
 
 ---
 
-## Building from Source
+<a id="building-from-source"></a>
+## `> building_from_source`
 
 ### Prerequisites
 - Go 1.16+
@@ -248,7 +279,8 @@ build.bat
 
 ---
 
-## Legal & Ethical Use
+<a id="legal--ethical-use"></a>
+## `> legal__ethical_use`
 
 ⚠️ **WARNING:** Unauthorized scanning is illegal. Only test systems you own or have written permission to assess.
 
@@ -266,7 +298,8 @@ build.bat
 
 ---
 
-## Troubleshooting
+<a id="troubleshooting"></a>
+## `> troubleshooting`
 
 ### "Error loading wordlist"
 Ensure `wordlist.txt` is in the same directory, or use `-wordlist` with full path.
@@ -292,7 +325,8 @@ pathfinder.exe -target https://example.com -concurrency 200 -timeout 5
 
 ---
 
-## Technical Architecture
+<a id="technical-architecture"></a>
+## `> technical_architecture`
 
 **Built With:**
 - **Language:** Go 1.16+
@@ -317,7 +351,8 @@ pathfinder.exe -target https://example.com -concurrency 200 -timeout 5
 
 ---
 
-## Project Files
+<a id="project-files"></a>
+## `> project_files`
 
 ```
 PathFinder/
@@ -332,7 +367,8 @@ PathFinder/
 
 ---
 
-## Roadmap
+<a id="roadmap"></a>
+## `> roadmap`
 
 **Critical Priority:**
 - [ ] Proxy support (Burp Suite/ZAP)
@@ -364,7 +400,8 @@ PathFinder/
 
 ---
 
-## Credits
+<a id="credits"></a>
+## `> credits`
 
 **Author:** ringmast4r
 
@@ -381,7 +418,8 @@ PathFinder/
 
 ---
 
-## Support
+<a id="support"></a>
+## `> support`
 
 Found a bug? Feature request?
 - Open an issue on GitHub
@@ -391,3 +429,11 @@ Found a bug? Feature request?
 **Built with Go | Designed for professionals | Open source**
 
 **by ringmast4r**
+
+---
+
+<div align="center">
+
+<img width="100%" alt="PATHFINDER footer" src="https://capsule-render.vercel.app/api?type=waving&color=0:596B23,100:000000&height=120&section=footer&text=RINGMAST4R%20%2F%2F%20SECURITY&fontSize=18&fontColor=ffffff&fontAlignY=65"/>
+
+</div>
