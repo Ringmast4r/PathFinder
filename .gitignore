@@ -9,6 +9,8 @@ pathfinder-*
 
 # Dependency directories
 vendor/
+# ...but not what the README's pictures are drawn with (three.js, xterm.js, two typefaces)
+!tools/readme/vendor/
 
 # IDE and editor files
 .vscode/
@@ -23,6 +25,7 @@ Thumbs.db
 desktop.ini
 
 # Temporary files
+__pycache__/
 *.tmp
 *.log
 nul

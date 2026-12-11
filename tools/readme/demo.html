@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PathFinder: one scan, played back</title>
+<!-- capture_demo.py films this page. It plays run-film.cast.gz, the recording of one real run of PathFinder against the
+     stand-in site (record_run.py made it): show(t) paints PathFinder's screen as it was t seconds into the film.
+     Nothing on that screen is typed here by hand. The bar above it names the command the program was started with. -->
+<style>
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: #050704; }
+  .frame { position: relative; width: 1200px; height: 824px; overflow: hidden;
+    background: radial-gradient(900px 420px at 50% 104%, rgba(137,166,56,.36), transparent 70%), linear-gradient(180deg, #050704 0%, #0c1206 70%, #060804 100%); }
+  .win { position: absolute; left: 36px; right: 36px; top: 28px; bottom: 28px; border-radius: 14px; overflow: hidden; background: #06080a;
+    box-shadow: 0 0 0 1.5px rgba(185,214,92,.40), 0 30px 60px -20px #000, 0 0 110px -20px rgba(137,166,56,.62); }
+  .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(180deg, #1a2210, #10160a); border-bottom: 1px solid rgba(185,214,92,.22); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #34421c; flex: none; }
+  .bar i:first-child { background: #B9D65C; box-shadow: 0 0 8px #B9D65C; }
+  .bar span { margin-left: 10px; font: 500 13px/1 'DM Mono', monospace; color: #b9c8a0; }
+  .bar em { margin-left: auto; font: 500 13px/1 'DM Mono', monospace; font-style: normal; color: #7c8a66; }
+  canvas { position: absolute; left: 6px; top: 44px; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="win">
+  <div class="bar"><i></i><i></i><i></i><span id="command"></span><em id="clock"></em></div>
+  <canvas id="screen"></canvas>
+</div></div>
+<script type="module">
+  import { loadCast, Player } from './term.js';
+  const cast = await loadCast('run-film.cast.gz'), player = new Player(cast);
+  const from = cast.marks['dashboard'] - 1.6, to = cast.marks['film-end'];   // from the end of the start screen to the last theme
+  document.getElementById('command').textContent = cast.head.command + '    (wordlist.txt is in the folder, the target is typed in)';
+  await Promise.all([document.fonts.load("400 15px 'DM Mono'"), document.fonts.load("500 15px 'DM Mono'")]);
+  window.length = to - from;
+  window.show = async t => {
+    await player.seek(from + Math.min(t, window.length));
+    player.paint(document.getElementById('screen'), { w: 9, h: 17 });
+    document.getElementById('clock').textContent = Math.min(t, window.length).toFixed(1) + ' s';
+    return player.text();
+  };
+  await window.show(0);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

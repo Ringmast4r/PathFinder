@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PathFinder: the README tiles</title>
+<!-- One tile for each thing PathFinder does, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the terminal windows is typed here by hand: each one is a piece of PathFinder's own screen,
+     painted from a recording of a real run (record_run.py makes them; term.js plays them):
+       data-cast="run-film" data-at="done+1"   which recording, and the moment: a mark of the recording plus seconds.
+                                               "scan..done" is the first moment between two marks that shows data-must
+       data-crop="c0,r0,c1,r1"                 the columns and rows of the screen that the window shows
+       data-must="Theme: BLOOD"                what that piece of screen has to say; the capture stops if it does not
+       data-file="run-film-report.txt"         a file PathFinder wrote, shown from its first line
+     The numbers on the chips are read from the same screens (data-fact). -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #596B23; --lit: #89a638; --hot: #c6e264; --ink: #f1f5e6; --soft: #bcc7a6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(137,166,56,.46);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(137,166,56,.36), transparent 72%), linear-gradient(180deg, #050704 0%, #0d1307 62%, #060804 100%); }
+  .tile > canvas, .foot > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(150,180,60,.75), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #e6f3b8; background: rgba(137,166,56,.16); border: 1px solid rgba(185,214,92,.62); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #06080a; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(185,214,92,.42), 0 44px 50px -22px #000, 0 0 90px -14px rgba(137,166,56,.74); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #1a2210, #10160a); border-bottom: 1px solid rgba(185,214,92,.22); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #34421c; flex: none; }
+  .bar i:first-child { background: var(--hot); box-shadow: 0 0 7px var(--hot); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #b9c8a0; white-space: nowrap; }
+  .win canvas { display: block; margin: 8px 10px 10px; }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.08), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(137,166,56,.46);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(137,166,56,.42), transparent 72%), linear-gradient(180deg, #050704 0%, #0d1307 70%, #060804 100%); }
+  .foot img { position: absolute; left: 60px; top: 10px; height: 170px; z-index: 2; }
+  .foot div { position: absolute; left: 486px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 34px/1 'Cinzel Decorative', serif; letter-spacing: .04em; color: #fff; text-shadow: 0 0 24px rgba(150,180,60,.85); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding-right: .16em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-dashboard">
+  <div class="text">
+    <div class="no">01 <b>//</b> dashboard</div>
+    <h3>The whole scan on one screen</h3>
+    <p>The target, the settings, the progress, the counts and what was found share one terminal window, drawn again twenty times a second. Here: the whole wordlist against the stand-in site.</p>
+    <div class="chips"><span data-fact="film.asked"></span><span data-fact="film.time"></span><span data-fact="film.errors"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 28px; top: 34px" data-cast="run-film" data-at="done+1.5" data-crop="2,7,61,23" data-w="9.5" data-h="17.5" data-must="HITS \(200s\)"><div class="bar"><i></i><i></i><i></i><span>pathfinder -fc 404 -rate 2500, when the scan is done</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-redirects">
+  <div class="text">
+    <div class="no">02 <b>//</b> redirects</div>
+    <h3>Redirects followed, hop by hop</h3>
+    <p>A redirect is not where it stops. PathFinder goes after it, up to ten steps, and shows where the path ends. A page that answers 200 at the end counts as a hit. One that ends at a closed door does not.</p>
+    <div class="chips"><span>up to 10 hops</span><span data-fact="film.redirects"></span><span data-fact="film.hits"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 12px" data-cast="run-film" data-at="done+1.5" data-crop="62,9,123,28" data-w="9.2" data-h="17" data-must="LIVE RESULTS"><div class="bar"><i></i><i></i><i></i><span>the same screen: what was found, newest last</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-maze">
+  <div class="text">
+    <div class="no">03 <b>//</b> pathfinder</div>
+    <h3>A maze, solved in step with the scan</h3>
+    <p>The box the tool is named after. It draws a random maze and searches it breadth-first at the pace of the scan: dots where the search has been, stars along the way through. F6 draws a new one.</p>
+    <div class="chips"><span>breadth-first search</span><span>a new maze for every scan</span><span>F6</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 28px; top: 28px" data-cast="run-film" data-at="scan..done" data-crop="2,22,61,39" data-w="9.5" data-h="17.5" data-must="Pathfinding\.\.\. \d+% \(scan: [5-8]\d%\)"><div class="bar"><i></i><i></i><i></i><span>the same run, partway through</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-themes">
+  <div class="text">
+    <div class="no">04 <b>//</b> themes</div>
+    <h3>Ten themes, one key each</h3>
+    <p>The number keys change the colours while it runs, and the backtick steps through them in turn. It starts in Matrix green. Here: Blood, Amber and Cyber, on the scan from the tiles above.</p>
+    <div class="chips"><span>10 themes</span><span>keys 1 to 0</span><span>` steps through</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 16px; top: 20px" data-cast="run-film" data-at="theme-blood+0.7" data-crop="0,0,124,42" data-w="3.3" data-h="5.7" data-must="Theme: BLOOD"><div class="bar"><i></i><i></i><i></i><span>2: Blood</span></div><canvas></canvas></div>
+    <div class="win" style="left: 104px; top: 58px" data-cast="run-film" data-at="theme-amber+0.7" data-crop="0,0,124,42" data-w="3.3" data-h="5.7" data-must="Theme: AMBER"><div class="bar"><i></i><i></i><i></i><span>8: Amber</span></div><canvas></canvas></div>
+    <div class="win" style="left: 192px; top: 96px" data-cast="run-film" data-at="theme-cyber+0.7" data-crop="0,0,124,42" data-w="3.3" data-h="5.7" data-must="Theme: CYBER"><div class="bar"><i></i><i></i><i></i><span>4: Cyber</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-report">
+  <div class="text">
+    <div class="no">05 <b>//</b> report</div>
+    <h3>F5 writes the report</h3>
+    <p>One key puts the scan into a text file next to the program: when and how it ran, the counts, then every path that answered, with its size, its hash, its redirects and the second it was found.</p>
+    <div class="chips"><span>PathFinder_Report_&lt;time&gt;.txt</span><span data-fact="report.lines"></span><span>plain text</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 26px; top: 16px" data-file="run-film-report.txt" data-lines="25" data-cols="79" data-w="7.2" data-h="13.2" data-must="EXECUTIVE SUMMARY REPORT"><div class="bar"><i></i><i></i><i></i><span>the file F5 wrote after the same scan</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-settings">
+  <div class="text">
+    <div class="no">06 <b>//</b> settings</div>
+    <h3>F4 opens the settings</h3>
+    <p>A menu over the dashboard, worked with the arrow keys: how many requests at once, the HTTP method, and whether to go into the folders it finds, and how deep. What you set holds for the next scan you start.</p>
+    <div class="chips"><span>6 methods</span><span>1 to 500 at once</span><span>depth 1 to 10</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 26px; top: 26px" data-cast="run-film" data-at="menu+0.3" data-crop="29,12,94,30" data-w="8.6" data-h="16.6" data-must="CONFIG MENU"><div class="bar"><i></i><i></i><i></i><span>F4, over the same dashboard</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-noise">
+  <div class="text">
+    <div class="no">07 <b>//</b> catch_all</div>
+    <h3>A page that answers to everything</h3>
+    <p>Some sites answer 200 to any path. Before it scans, PathFinder asks for three paths that cannot exist. If all three bring back the same page, every later answer with that page is thrown away.</p>
+    <div class="chips"><span>3 paths that cannot exist</span><span data-fact="catchall.asked"></span><span data-fact="catchall.hits"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 28px; top: 34px" data-cast="run-catchall" data-at="done+1.5" data-crop="2,7,61,23" data-w="9.5" data-h="17.5" data-must="HITS \(200s\)"><div class="bar"><i></i><i></i><i></i><span>a stand-in that says 200 to any path it does not have</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-deeper">
+  <div class="text">
+    <div class="no">08 <b>//</b> deeper</div>
+    <h3>-r goes into what it finds</h3>
+    <p>With -r, a path that looks like a folder and answers gets the whole list again, one level down, as far as -depth allows. Here a list of <span data-fact="deeper.words" style="all: unset"></span> words grew as the scan went.</p>
+    <div class="chips"><span>-r -depth 3</span><span data-fact="deeper.asked"></span><span data-fact="deeper.hits"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 12px" data-cast="run-deeper" data-at="done+1" data-crop="62,9,123,28" data-w="9.2" data-h="17" data-must="LIVE RESULTS"><div class="bar"><i></i><i></i><i></i><span>pathfinder -r -depth 3 -fc 404</span></div><canvas></canvas></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong><em>//</em>PathFinder</strong><small>Ringmast4r<em>·</em>scan only what you may<em>·</em>read the report</small></div>
+</section>
+
+<script type="module">
+  import { loadCast, Player, paintText, INK } from './term.js';
+
+  // the picture behind every tile: the rings of a maze, with gaps, and lights in the air
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    for (let i = 1; i <= 8; i++) {                                  // rings, each with a few gaps and a few spokes to the next
+      const rx = 62 * i, ry = 26 * i, a = 0.30 * (1 - i / 9) ** 1.3, gaps = 2 + Math.floor(r() * 3);
+      x.strokeStyle = `rgba(150,180,60,${a})`; x.lineWidth = 1.4;
+      let from = r() * 6.283;
+      for (let g = 0; g < gaps; g++) { const len = 6.283 / gaps - 0.22 - r() * 0.3; x.beginPath(); x.ellipse(W * gx, H * 0.80, rx, ry, 0, from, from + len); x.stroke(); from += 6.283 / gaps; }
+      for (let s = 0; s < 3; s++) { const t = r() * 6.283; x.beginPath(); x.moveTo(W * gx + rx * Math.cos(t), H * 0.80 + ry * Math.sin(t)); x.lineTo(W * gx + (rx + 62) * Math.cos(t), H * 0.80 + (ry + 26) * Math.sin(t)); x.stroke(); }
+    }
+    for (let i = 0; i < (foot ? 50 : 90); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.2 * r() ** 3, g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      g.addColorStop(0, `rgba(240,255,${170 + 60 * r()},${0.35 + 0.5 * r()})`); g.addColorStop(0.3, 'rgba(150,180,60,.28)'); g.addColorStop(1, 'rgba(150,180,60,0)'); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  await Promise.all(["400 12px 'DM Mono'", "500 12px 'DM Mono'"].map(f => document.fonts.load(f)));
+  const casts = {}, problems = [], shown = [];
+  const cast = async name => casts[name] || (casts[name] = { c: await loadCast(name + '.cast.gz') });
+  const moment = (c, at) => {                                       // "done+1.5": a mark plus seconds
+    const m = at.match(/^([\w-]+)(?:\+([\d.]+))?$/);
+    if (!m || !(m[1] in c.marks)) throw new Error('no mark for ' + at);
+    return c.marks[m[1]] + +(m[2] || 0);
+  };
+  const cut = (p, [c0, r0, c1, r1]) => p.text().slice(r0, r1).map(l => l.padEnd(c1).slice(c0, c1)).join('\n');
+  const screenAt = async (name, at, crop, must) => {
+    const k = await cast(name), p = new Player(k.c), between = at.match(/^([\w-]+)\.\.([\w-]+)$/);
+    if (!between) { await p.seek(moment(k.c, at)); return p; }
+    for (let t = k.c.marks[between[1]]; t <= k.c.marks[between[2]]; t += 0.05) {   // the first moment that shows it
+      await p.seek(t);
+      if (new RegExp(must).test(cut(p, crop))) return p;
+    }
+    return p;
+  };
+
+  for (const win of document.querySelectorAll('.win')) {
+    const d = win.dataset, canvas = win.querySelector('canvas'), w = +d.w, h = +d.h;
+    let text;
+    if (d.file) {
+      const lines = (await (await fetch(d.file)).text()).split('\n');
+      text = lines.slice(0, +d.lines).join('\n');
+      paintText(canvas, lines.slice(0, +d.lines), { w, h, dpr: 2, cols: +d.cols,
+        colour: l => /^[═┌│└]/.test(l) || /^\s+(PATHFINDER|Web Path|END OF)/.test(l) ? '#c6e264' : /^\s*\[|TOTAL HITS/.test(l) ? '#ffffff' : INK });
+    } else {
+      const crop = d.crop.split(',').map(Number), [c0, r0, c1, r1] = crop, p = await screenAt(d.cast, d.at, crop, d.must);
+      p.paint(canvas, { c0, r0, c1, r1, w, h, dpr: 2 });
+      text = cut(p, crop);
+      p.term.dispose();
+    }
+    shown.push(text);
+    if (d.must && !new RegExp(d.must).test(text)) problems.push(win.closest('.tile').id + ': the window does not show ' + d.must);
+  }
+
+  // the numbers on the chips, read from the screens the recordings end on
+  const n = x => Number(x).toLocaleString('en-US');
+  const facts = {};
+  for (const run of ['film', 'catchall', 'deeper']) {
+    const p = await screenAt('run-' + run, 'done+1.5'), t = p.text().join('\n'), get = re => (t.match(re) || [])[1];
+    const asked = get(/(\d+)\/\d+ \| \d+ req\/s/), time = get(/Duration: (\d\d:\d\d)/), hits = get(/HITS \(200s\):\s+(\d+)/), redirects = get(/Redirects:\s+(\d+)/), errors = get(/Errors:\s+(\d+)/);
+    if ([asked, time, hits, redirects, errors].some(v => v === undefined)) problems.push('run-' + run + ': the numbers are not on its last screen');
+    const secs = time ? +time.slice(0, 2) * 60 + +time.slice(3) : 0;
+    Object.assign(facts, { [run + '.asked']: n(asked) + ' paths asked', [run + '.time']: secs + ' seconds', [run + '.errors']: n(errors) + ' errors',
+      [run + '.hits']: n(hits) + ' hits', [run + '.redirects']: n(redirects) + ' redirects' });
+    facts[run + '.raw'] = { asked: +asked, seconds: secs, hits: +hits, redirects: +redirects, errors: +errors, protected: +get(/Protected:\s+(\d+)/), speed: +get(/Speed:\s+(\d+) req\/s/), listed: +get(/wordlist\.txt \((\d+) paths\)/) };
+    p.term.dispose();
+  }
+  const report = (await (await fetch('run-film-report.txt')).text()).trimEnd().split('\n');
+  facts['report.lines'] = n(report.length) + ' lines';
+  facts['deeper.words'] = n((await (await fetch('run-deeper-words.txt')).text()).trim().split('\n').length);
+  for (const el of document.querySelectorAll('[data-fact]')) { if (!(el.dataset.fact in facts)) problems.push('no fact ' + el.dataset.fact); el.textContent = facts[el.dataset.fact]; }
+
+  // nothing may be cut off: a window has to end inside its tile, and a line of text inside its box
+  for (const w of document.querySelectorAll('.tile .win')) if (w.offsetTop + w.offsetHeight > 392 || w.offsetLeft + w.offsetWidth > 640) problems.push(w.closest('.tile').id + ': the window is ' + (w.offsetLeft + w.offsetWidth) + ' x ' + (w.offsetTop + w.offsetHeight));
+  for (const t of document.querySelectorAll('.tile .text')) { const tall = [...t.children].reduce((a, c) => a + c.offsetHeight + parseFloat(getComputedStyle(c).marginTop) + parseFloat(getComputedStyle(c).marginBottom), 0); if (tall > 360) problems.push(t.closest('.tile').id + ': the text is ' + Math.round(tall) + ' tall'); }
+  window.problems = problems; window.shown = shown; window.facts = facts;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

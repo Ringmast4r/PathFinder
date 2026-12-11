@@ -1,0 +1,8 @@
+The drawings in this folder are not under the MIT licence of this repository.
+
+hero.html, hero.js, type.html, tiles.html and demo.html draw the top hat, the maze, the tiles and the frame of the film.
+They belong to Ringmast4r: you may read them and learn from them, but please don't use the drawings for anything else.
+
+The scripts here (the Python files, term.js and the stand-in site in standin/) are under the MIT licence, like the rest of
+the repository. The run-* files are what PathFinder put on its screen and wrote to disk while it scanned the stand-in.
+three.js, xterm.js and the typefaces in vendor/ come with their own licences, which are next to them.

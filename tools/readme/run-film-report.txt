@@ -1,0 +1,1791 @@
+═══════════════════════════════════════════════════════════════════════════════
+                      PATHFINDER - EXECUTIVE SUMMARY REPORT                    
+                           Web Path Discovery Assessment                       
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SCAN METADATA                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Report Generated:    2026-12-11 01:24:00 EST
+Tool:                PathFinder v1.0.1
+Target URL:          http://127.0.0.1:18080
+Scan Started:        2026-12-11 01:23:25 EST
+Scan Duration:       00:35
+Scan Method:         GET
+Concurrency:         50 workers
+Timeout:             10 seconds
+Rate Limit:          2500 req/s
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ EXECUTIVE SUMMARY                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Total Requests:      23318
+Average Speed:       1697 req/s
+
+FINDINGS BREAKDOWN:
+  [★] TOTAL HITS:      155 paths (All 200 OK responses)
+      - Direct 200s:   79 paths (No redirects)
+      - Via Redirect:  76 paths (200 after redirect)
+  [→] Redirects:       97 paths (Redirection chains detected)
+  [✗] Protected:       44 paths (Authentication/Authorization required)
+  [!] Errors:          0 paths (Network/timeout failures)
+
+RISK ASSESSMENT:
+  • 155 accessible paths discovered - Review for sensitive information disclosure
+  • 44 protected resources found - Verify authentication mechanisms
+  • 97 redirect chains detected - Analyze for open redirects or misconfigurations
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ DETAILED FINDINGS - DIRECT 200s (HIGH PRIORITY)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+The following paths returned HTTP 200 status without redirects, indicating
+directly accessible resources that should be reviewed for sensitivity.
+
+[1] PATH: /admin/
+    URL:         http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hash:        1735266a41e7d908
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[2] PATH: /dashboard
+    URL:         http://127.0.0.1:18080/dashboard
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        a2c5a8520727e549
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[3] PATH: /api/v1
+    URL:         http://127.0.0.1:18080/api/v1
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        30b397c8099a3891
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[4] PATH: /api/
+    URL:         http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hash:        e48654e6d6d8b417
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[5] PATH: /graphql
+    URL:         http://127.0.0.1:18080/graphql
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        31e9fb2b4a477477
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[6] PATH: /swagger
+    URL:         http://127.0.0.1:18080/swagger
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        c3ec4d7aa4d8756d
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[7] PATH: /login
+    URL:         http://127.0.0.1:18080/login
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        cbf5ea480ad40844
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[8] PATH: /signup
+    URL:         http://127.0.0.1:18080/signup
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        8b3580860e39dab8
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[9] PATH: /assets
+    URL:         http://127.0.0.1:18080/assets
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        2c7031970301da39
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[10] PATH: /reports
+    URL:         http://127.0.0.1:18080/reports
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        e629696afc64b05c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[11] PATH: /metrics
+    URL:         http://127.0.0.1:18080/metrics
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        964557b2a0a48f6c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[12] PATH: /dashboard
+    URL:         http://127.0.0.1:18080/dashboard
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        a2c5a8520727e549
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[13] PATH: /health
+    URL:         http://127.0.0.1:18080/health
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        6d9c555f8c6569b5
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[14] PATH: /config
+    URL:         http://127.0.0.1:18080/config
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        9525a6f5d44d5ac6
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[15] PATH: /settings
+    URL:         http://127.0.0.1:18080/settings
+    Status:      200 (OK)
+    Size:        285B
+    Hash:        5ca4aa2b4cae8a7c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[16] PATH: /logs
+    URL:         http://127.0.0.1:18080/logs
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        c70b38892eac4c4e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[17] PATH: /health
+    URL:         http://127.0.0.1:18080/health
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        6d9c555f8c6569b5
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[18] PATH: /status
+    URL:         http://127.0.0.1:18080/status
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        203be30d4889c495
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[19] PATH: /metrics
+    URL:         http://127.0.0.1:18080/metrics
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        964557b2a0a48f6c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[20] PATH: /js
+    URL:         http://127.0.0.1:18080/js
+    Status:      200 (OK)
+    Size:        189B
+    Hash:        5a1a63202074a9a9
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[21] PATH: /account
+    URL:         http://127.0.0.1:18080/account
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1fd4f9cafd80b432
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[22] PATH: /users
+    URL:         http://127.0.0.1:18080/users
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        f77b3e06b4162fea
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[23] PATH: /account
+    URL:         http://127.0.0.1:18080/account
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1fd4f9cafd80b432
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[24] PATH: /profile
+    URL:         http://127.0.0.1:18080/profile
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        147e98a7eb2c4f0e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[25] PATH: /settings
+    URL:         http://127.0.0.1:18080/settings
+    Status:      200 (OK)
+    Size:        285B
+    Hash:        5ca4aa2b4cae8a7c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[26] PATH: /contact
+    URL:         http://127.0.0.1:18080/contact
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        efe2e64a88396472
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[27] PATH: /about
+    URL:         http://127.0.0.1:18080/about
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        89ae21583f0aaae0
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[28] PATH: /news
+    URL:         http://127.0.0.1:18080/news
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        43bea8bd572a5c55
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[29] PATH: /help
+    URL:         http://127.0.0.1:18080/help
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        d8660f57998aff9e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[30] PATH: /support
+    URL:         http://127.0.0.1:18080/support
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        13a5b01e925a9679
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[31] PATH: /terms
+    URL:         http://127.0.0.1:18080/terms
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        f0aea2785daf4543
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[32] PATH: /privacy
+    URL:         http://127.0.0.1:18080/privacy
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1dac9890daf2e440
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:26
+
+[33] PATH: /search
+    URL:         http://127.0.0.1:18080/search
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        e21ec91be76549dd
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[34] PATH: /sitemap.xml
+    URL:         http://127.0.0.1:18080/sitemap.xml
+    Status:      200 (OK)
+    Size:        333B
+    Hash:        b836f6c15b02dffa
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[35] PATH: /sitemap.xml
+    URL:         http://127.0.0.1:18080/sitemap.xml
+    Status:      200 (OK)
+    Size:        333B
+    Hash:        b836f6c15b02dffa
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[36] PATH: /robots.txt
+    URL:         http://127.0.0.1:18080/robots.txt
+    Status:      200 (OK)
+    Size:        317B
+    Hash:        1955ea5cfbc023d1
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[37] PATH: /favicon.ico
+    URL:         http://127.0.0.1:18080/favicon.ico
+    Status:      200 (OK)
+    Size:        333B
+    Hash:        78fdaf0bd8e99d2a
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[38] PATH: /about
+    URL:         http://127.0.0.1:18080/about
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        89ae21583f0aaae0
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[39] PATH: /account
+    URL:         http://127.0.0.1:18080/account
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1fd4f9cafd80b432
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[40] PATH: /assets
+    URL:         http://127.0.0.1:18080/assets
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        2c7031970301da39
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:27
+
+[41] PATH: /changelog
+    URL:         http://127.0.0.1:18080/changelog
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        188fb7b17b705ec1
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:28
+
+[42] PATH: /config
+    URL:         http://127.0.0.1:18080/config
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        9525a6f5d44d5ac6
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:28
+
+[43] PATH: /contact
+    URL:         http://127.0.0.1:18080/contact
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        efe2e64a88396472
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:28
+
+[44] PATH: /css
+    URL:         http://127.0.0.1:18080/css
+    Status:      200 (OK)
+    Size:        205B
+    Hash:        8939e78d120a734c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:28
+
+[45] PATH: /dashboard
+    URL:         http://127.0.0.1:18080/dashboard
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        a2c5a8520727e549
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:28
+
+[46] PATH: /health
+    URL:         http://127.0.0.1:18080/health
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        6d9c555f8c6569b5
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:30
+
+[47] PATH: /help
+    URL:         http://127.0.0.1:18080/help
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        d8660f57998aff9e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:30
+
+[48] PATH: /js
+    URL:         http://127.0.0.1:18080/js
+    Status:      200 (OK)
+    Size:        189B
+    Hash:        5a1a63202074a9a9
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:31
+
+[49] PATH: /login
+    URL:         http://127.0.0.1:18080/login
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        cbf5ea480ad40844
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:31
+
+[50] PATH: /logs
+    URL:         http://127.0.0.1:18080/logs
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        c70b38892eac4c4e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:31
+
+[51] PATH: /metrics
+    URL:         http://127.0.0.1:18080/metrics
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        964557b2a0a48f6c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:32
+
+[52] PATH: /news
+    URL:         http://127.0.0.1:18080/news
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        43bea8bd572a5c55
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:32
+
+[53] PATH: /privacy
+    URL:         http://127.0.0.1:18080/privacy
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1dac9890daf2e440
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:33
+
+[54] PATH: /profile
+    URL:         http://127.0.0.1:18080/profile
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        147e98a7eb2c4f0e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:33
+
+[55] PATH: /reports
+    URL:         http://127.0.0.1:18080/reports
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        e629696afc64b05c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:34
+
+[56] PATH: /search
+    URL:         http://127.0.0.1:18080/search
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        e21ec91be76549dd
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:34
+
+[57] PATH: /settings
+    URL:         http://127.0.0.1:18080/settings
+    Status:      200 (OK)
+    Size:        285B
+    Hash:        5ca4aa2b4cae8a7c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:34
+
+[58] PATH: /signup
+    URL:         http://127.0.0.1:18080/signup
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        8b3580860e39dab8
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:34
+
+[59] PATH: /status
+    URL:         http://127.0.0.1:18080/status
+    Status:      200 (OK)
+    Size:        253B
+    Hash:        203be30d4889c495
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:35
+
+[60] PATH: /support
+    URL:         http://127.0.0.1:18080/support
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        13a5b01e925a9679
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:35
+
+[61] PATH: /swagger
+    URL:         http://127.0.0.1:18080/swagger
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        c3ec4d7aa4d8756d
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:35
+
+[62] PATH: /terms
+    URL:         http://127.0.0.1:18080/terms
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        f0aea2785daf4543
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:35
+
+[63] PATH: /users
+    URL:         http://127.0.0.1:18080/users
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        f77b3e06b4162fea
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:36
+
+[64] PATH: /webmail
+    URL:         http://127.0.0.1:18080/webmail
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        8a8a24dfd952760f
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:36
+
+[65] PATH: /dashboard
+    URL:         http://127.0.0.1:18080/dashboard
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        a2c5a8520727e549
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:37
+
+[66] PATH: /logs
+    URL:         http://127.0.0.1:18080/logs
+    Status:      200 (OK)
+    Size:        221B
+    Hash:        c70b38892eac4c4e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:37
+
+[67] PATH: /support
+    URL:         http://127.0.0.1:18080/support
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        13a5b01e925a9679
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:38
+
+[68] PATH: /contact
+    URL:         http://127.0.0.1:18080/contact
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        efe2e64a88396472
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:38
+
+[69] PATH: /profile
+    URL:         http://127.0.0.1:18080/profile
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        147e98a7eb2c4f0e
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:38
+
+[70] PATH: /support
+    URL:         http://127.0.0.1:18080/support
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        13a5b01e925a9679
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:38
+
+[71] PATH: /dashboard
+    URL:         http://127.0.0.1:18080/dashboard
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        a2c5a8520727e549
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:38
+
+[72] PATH: /account
+    URL:         http://127.0.0.1:18080/account
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1fd4f9cafd80b432
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[73] PATH: /privacy
+    URL:         http://127.0.0.1:18080/privacy
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1dac9890daf2e440
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[74] PATH: /account
+    URL:         http://127.0.0.1:18080/account
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1fd4f9cafd80b432
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[75] PATH: /contact
+    URL:         http://127.0.0.1:18080/contact
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        efe2e64a88396472
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[76] PATH: /privacy
+    URL:         http://127.0.0.1:18080/privacy
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        1dac9890daf2e440
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[77] PATH: /metrics
+    URL:         http://127.0.0.1:18080/metrics
+    Status:      200 (OK)
+    Size:        269B
+    Hash:        964557b2a0a48f6c
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[78] PATH: /dashboard
+    URL:         http://127.0.0.1:18080/dashboard
+    Status:      200 (OK)
+    Size:        301B
+    Hash:        a2c5a8520727e549
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+[79] PATH: /login
+    URL:         http://127.0.0.1:18080/login
+    Status:      200 (OK)
+    Size:        237B
+    Hash:        cbf5ea480ad40844
+    Response:    0ms
+    Discovered:  2026-12-11 01:23:39
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ DETAILED FINDINGS - HITS VIA REDIRECT (HIGH PRIORITY)                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+The following paths returned HTTP 200 after redirect. These are accessible
+resources (equivalent to gobuster/ffuf hits).
+
+[1] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[2] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[3] PATH: /api/v2
+    Original:    http://127.0.0.1:18080/api/v2
+    Final URL:   http://127.0.0.1:18080/api/v1
+    Status:      200 (OK)
+    Size:        253B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[4] PATH: /signin
+    Original:    http://127.0.0.1:18080/signin
+    Final URL:   http://127.0.0.1:18080/login
+    Status:      200 (OK)
+    Size:        237B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[5] PATH: /register
+    Original:    http://127.0.0.1:18080/register
+    Final URL:   http://127.0.0.1:18080/signup
+    Status:      200 (OK)
+    Size:        253B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[6] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[7] PATH: /files
+    Original:    http://127.0.0.1:18080/files
+    Final URL:   http://127.0.0.1:18080/files/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[8] PATH: /docs
+    Original:    http://127.0.0.1:18080/docs
+    Final URL:   http://127.0.0.1:18080/docs/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[9] PATH: /images
+    Original:    http://127.0.0.1:18080/images
+    Final URL:   http://127.0.0.1:18080/images/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[10] PATH: /downloads
+    Original:    http://127.0.0.1:18080/downloads
+    Final URL:   http://127.0.0.1:18080/downloads/
+    Status:      200 (OK)
+    Size:        207B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[11] PATH: /uploads
+    Original:    http://127.0.0.1:18080/uploads
+    Final URL:   http://127.0.0.1:18080/uploads/
+    Status:      200 (OK)
+    Size:        201B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[12] PATH: /static
+    Original:    http://127.0.0.1:18080/static
+    Final URL:   http://127.0.0.1:18080/static/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[13] PATH: /register
+    Original:    http://127.0.0.1:18080/register
+    Final URL:   http://127.0.0.1:18080/signup
+    Status:      200 (OK)
+    Size:        253B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[14] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[15] PATH: /old
+    Original:    http://127.0.0.1:18080/old
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        2 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[16] PATH: /static
+    Original:    http://127.0.0.1:18080/static
+    Final URL:   http://127.0.0.1:18080/static/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[17] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[18] PATH: /docs
+    Original:    http://127.0.0.1:18080/docs
+    Final URL:   http://127.0.0.1:18080/docs/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:26
+
+[19] PATH: /uploads
+    Original:    http://127.0.0.1:18080/uploads
+    Final URL:   http://127.0.0.1:18080/uploads/
+    Status:      200 (OK)
+    Size:        201B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:27
+
+[20] PATH: /downloads
+    Original:    http://127.0.0.1:18080/downloads
+    Final URL:   http://127.0.0.1:18080/downloads/
+    Status:      200 (OK)
+    Size:        207B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:27
+
+[21] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:27
+
+[22] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:27
+
+[23] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:27
+
+[24] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:28
+
+[25] PATH: /docs
+    Original:    http://127.0.0.1:18080/docs
+    Final URL:   http://127.0.0.1:18080/docs/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:29
+
+[26] PATH: /downloads
+    Original:    http://127.0.0.1:18080/downloads
+    Final URL:   http://127.0.0.1:18080/downloads/
+    Status:      200 (OK)
+    Size:        207B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:29
+
+[27] PATH: /files
+    Original:    http://127.0.0.1:18080/files
+    Final URL:   http://127.0.0.1:18080/files/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:29
+
+[28] PATH: /home
+    Original:    http://127.0.0.1:18080/home
+    Final URL:   http://127.0.0.1:18080/
+    Status:      200 (OK)
+    Size:        178B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:30
+
+[29] PATH: /images
+    Original:    http://127.0.0.1:18080/images
+    Final URL:   http://127.0.0.1:18080/images/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:30
+
+[30] PATH: /legacy
+    Original:    http://127.0.0.1:18080/legacy
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:31
+
+[31] PATH: /mail
+    Original:    http://127.0.0.1:18080/mail
+    Final URL:   http://127.0.0.1:18080/webmail
+    Status:      200 (OK)
+    Size:        269B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:31
+
+[32] PATH: /old
+    Original:    http://127.0.0.1:18080/old
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        2 redirect(s)
+    Discovered:  2026-12-11 01:23:32
+
+[33] PATH: /register
+    Original:    http://127.0.0.1:18080/register
+    Final URL:   http://127.0.0.1:18080/signup
+    Status:      200 (OK)
+    Size:        253B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:33
+
+[34] PATH: /static
+    Original:    http://127.0.0.1:18080/static
+    Final URL:   http://127.0.0.1:18080/static/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:35
+
+[35] PATH: /uploads
+    Original:    http://127.0.0.1:18080/uploads
+    Final URL:   http://127.0.0.1:18080/uploads/
+    Status:      200 (OK)
+    Size:        201B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:36
+
+[36] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:37
+
+[37] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:37
+
+[38] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:37
+
+[39] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:37
+
+[40] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[41] PATH: /downloads
+    Original:    http://127.0.0.1:18080/downloads
+    Final URL:   http://127.0.0.1:18080/downloads/
+    Status:      200 (OK)
+    Size:        207B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[42] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[43] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[44] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[45] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[46] PATH: /images
+    Original:    http://127.0.0.1:18080/images
+    Final URL:   http://127.0.0.1:18080/images/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[47] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[48] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[49] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[50] PATH: /downloads
+    Original:    http://127.0.0.1:18080/downloads
+    Final URL:   http://127.0.0.1:18080/downloads/
+    Status:      200 (OK)
+    Size:        207B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[51] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[52] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[53] PATH: /register
+    Original:    http://127.0.0.1:18080/register
+    Final URL:   http://127.0.0.1:18080/signup
+    Status:      200 (OK)
+    Size:        253B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[54] PATH: /home
+    Original:    http://127.0.0.1:18080/home
+    Final URL:   http://127.0.0.1:18080/
+    Status:      200 (OK)
+    Size:        178B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:38
+
+[55] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[56] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[57] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[58] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[59] PATH: /home
+    Original:    http://127.0.0.1:18080/home
+    Final URL:   http://127.0.0.1:18080/
+    Status:      200 (OK)
+    Size:        178B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[60] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[61] PATH: /downloads
+    Original:    http://127.0.0.1:18080/downloads
+    Final URL:   http://127.0.0.1:18080/downloads/
+    Status:      200 (OK)
+    Size:        207B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[62] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[63] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[64] PATH: /backup
+    Original:    http://127.0.0.1:18080/backup
+    Final URL:   http://127.0.0.1:18080/backup/
+    Status:      200 (OK)
+    Size:        198B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[65] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[66] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[67] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[68] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[69] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[70] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[71] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[72] PATH: /home
+    Original:    http://127.0.0.1:18080/home
+    Final URL:   http://127.0.0.1:18080/
+    Status:      200 (OK)
+    Size:        178B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[73] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[74] PATH: /blog
+    Original:    http://127.0.0.1:18080/blog
+    Final URL:   http://127.0.0.1:18080/blog/
+    Status:      200 (OK)
+    Size:        192B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[75] PATH: /admin
+    Original:    http://127.0.0.1:18080/admin
+    Final URL:   http://127.0.0.1:18080/admin/
+    Status:      200 (OK)
+    Size:        195B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+[76] PATH: /api
+    Original:    http://127.0.0.1:18080/api
+    Final URL:   http://127.0.0.1:18080/api/
+    Status:      200 (OK)
+    Size:        189B
+    Hops:        1 redirect(s)
+    Discovered:  2026-12-11 01:23:39
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ DETAILED FINDINGS - REDIRECTS (MEDIUM PRIORITY)                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+The following paths triggered redirect chains (non-200 final status).
+Review for open redirect vulnerabilities or misconfigurations.
+
+[1] PATH: /sso
+    Original:    http://127.0.0.1:18080/sso
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        1 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:26
+
+[2] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:26
+
+[3] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:26
+
+[4] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:26
+
+[5] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:31
+
+[6] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:33
+
+[7] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:37
+
+[8] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:37
+
+[9] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:38
+
+[10] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:38
+
+[11] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:38
+
+[12] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:38
+
+[13] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:38
+
+[14] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[15] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[16] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[17] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[18] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[19] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[20] PATH: /portal
+    Original:    http://127.0.0.1:18080/portal
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        2 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/portal
+      2. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+[21] PATH: /intranet
+    Original:    http://127.0.0.1:18080/intranet
+    Final URL:   http://127.0.0.1:18080/auth
+    Status:      401
+    Hops:        3 redirect(s)
+    Chain:
+      1. [302] http://127.0.0.1:18080/intranet
+      2. [302] http://127.0.0.1:18080/portal
+      3. [302] http://127.0.0.1:18080/sso
+    Discovered:  2026-12-11 01:23:39
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ DETAILED FINDINGS - PROTECTED/ERROR RESPONSES                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+[1] PATH: /manager
+    URL:         http://127.0.0.1:18080/manager
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[2] PATH: /phpmyadmin
+    URL:         http://127.0.0.1:18080/phpmyadmin
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[3] PATH: /console
+    URL:         http://127.0.0.1:18080/console
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[4] PATH: /auth
+    URL:         http://127.0.0.1:18080/auth
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[5] PATH: /sso
+    URL:         http://127.0.0.1:18080/sso
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[6] PATH: /phpmyadmin
+    URL:         http://127.0.0.1:18080/phpmyadmin
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[7] PATH: /export
+    URL:         http://127.0.0.1:18080/export
+    Status:      500 (SERVER ERROR)
+    Discovered:  2026-12-11 01:23:26
+
+[8] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[9] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[10] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:26
+
+[11] PATH: /private
+    URL:         http://127.0.0.1:18080/private
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[12] PATH: /internal
+    URL:         http://127.0.0.1:18080/internal
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[13] PATH: /.env
+    URL:         http://127.0.0.1:18080/.env
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[14] PATH: /server-status
+    URL:         http://127.0.0.1:18080/server-status
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[15] PATH: /debug
+    URL:         http://127.0.0.1:18080/debug
+    Status:      500 (SERVER ERROR)
+    Discovered:  2026-12-11 01:23:26
+
+[16] PATH: /.git
+    URL:         http://127.0.0.1:18080/.git
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[17] PATH: /staging
+    URL:         http://127.0.0.1:18080/staging
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[18] PATH: /secret
+    URL:         http://127.0.0.1:18080/secret
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:26
+
+[19] PATH: /staging
+    URL:         http://127.0.0.1:18080/staging
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:27
+
+[20] PATH: /auth
+    URL:         http://127.0.0.1:18080/auth
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:27
+
+[21] PATH: /billing
+    URL:         http://127.0.0.1:18080/billing
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:27
+
+[22] PATH: /cgi-bin
+    URL:         http://127.0.0.1:18080/cgi-bin
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:28
+
+[23] PATH: /console
+    URL:         http://127.0.0.1:18080/console
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:28
+
+[24] PATH: /debug
+    URL:         http://127.0.0.1:18080/debug
+    Status:      500 (SERVER ERROR)
+    Discovered:  2026-12-11 01:23:29
+
+[25] PATH: /export
+    URL:         http://127.0.0.1:18080/export
+    Status:      500 (SERVER ERROR)
+    Discovered:  2026-12-11 01:23:29
+
+[26] PATH: /internal
+    URL:         http://127.0.0.1:18080/internal
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:31
+
+[27] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:31
+
+[28] PATH: /manager
+    URL:         http://127.0.0.1:18080/manager
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:31
+
+[29] PATH: /phpmyadmin
+    URL:         http://127.0.0.1:18080/phpmyadmin
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:33
+
+[30] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:33
+
+[31] PATH: /private
+    URL:         http://127.0.0.1:18080/private
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:33
+
+[32] PATH: /secret
+    URL:         http://127.0.0.1:18080/secret
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:34
+
+[33] PATH: /staging
+    URL:         http://127.0.0.1:18080/staging
+    Status:      403 (FORBIDDEN)
+    Discovered:  2026-12-11 01:23:35
+
+[34] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:37
+
+[35] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:37
+
+[36] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:38
+
+[37] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:38
+
+[38] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:38
+
+[39] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:38
+
+[40] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:38
+
+[41] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[42] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[43] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[44] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[45] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[46] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[47] PATH: /portal
+    URL:         http://127.0.0.1:18080/portal
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+[48] PATH: /intranet
+    URL:         http://127.0.0.1:18080/intranet
+    Status:      401 (UNAUTHORIZED)
+    Discovered:  2026-12-11 01:23:39
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ RECOMMENDATIONS                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+1. Review all discovered Direct 200 paths for:
+   - Sensitive information disclosure (config files, backups, credentials)
+   - Admin panels or debug interfaces
+   - Unintended public access to resources
+
+2. Analyze redirect chains for:
+   - Open redirect vulnerabilities
+   - Misconfigured redirects leaking internal paths
+   - Authentication bypass opportunities
+
+3. Verify protected resources:
+   - Confirm authentication mechanisms are properly enforced
+   - Test for authorization bypass vulnerabilities
+   - Verify 401/403 responses don't leak sensitive information
+
+4. General security considerations:
+   - Implement proper access controls on all discovered paths
+   - Remove or restrict access to unnecessary endpoints
+   - Ensure error messages don't reveal system information
+   - Monitor and log access to sensitive resources
+
+═══════════════════════════════════════════════════════════════════════════════
+                              END OF REPORT                                    
+═══════════════════════════════════════════════════════════════════════════════
